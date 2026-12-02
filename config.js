@@ -6,13 +6,13 @@ window.SITE_CONFIG = {
   orgName: "Calcutta Education Society",
 
   // Phone number with country code. Used for the "Call" button.
-  phone: "+91 XXXXX XXXXX",
+  phone: "+91 89616 88441",
 
   // WhatsApp number, digits only, with country code (e.g. 919876543210)
-  whatsapp: "",
+  whatsapp: "918961688441",
 
   // Email where enquiries should arrive
-  email: "info@yourdomain.com",
+  email: "info@calcuttaedu.com",
 
   // Postal address (optional). Use \n for a new line.
   address: "",
@@ -26,5 +26,8 @@ window.SITE_CONFIG = {
   // Option 2: paste a form-service URL (for example from Formspree) so
   //   messages are delivered straight to your inbox without opening an email app.
   formAction: "",
+
+  // Option 3: EmailJS (delivers to your Gmail). Fill all three to enable it.
+  emailjs: { publicKey: "Y1J5AOErDV1McSQuQ", serviceId: "service_13mpt0d", templateId: "template_7jh1tvt" },
   formSubject: "New enquiry from the website"
 };

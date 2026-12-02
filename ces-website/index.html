@@ -163,6 +163,7 @@
 
 <a class="btn btn-primary sticky" href="#contact">Contact now</a>
 
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 <script src="config.js"></script>
 <script src="courses.js"></script>
 <script>
@@ -288,7 +289,15 @@
     if(!f.name.value.trim() || !f.message.value.trim() || !/^\S+@\S+\.\S+$/.test(f.email.value)){
       say("Please enter your name, a valid email and your message.","err"); return;
     }
-    if(C.formAction){
+    if(C.emailjs && C.emailjs.publicKey && C.emailjs.serviceId && C.emailjs.templateId && window.emailjs){
+      say("Sending…");
+      emailjs.send(C.emailjs.serviceId, C.emailjs.templateId, {
+        from_name: f.name.value, from_email: f.email.value, phone: f.phone.value,
+        interest: f.interest.value, message: f.message.value, reply_to: f.email.value
+      }, {publicKey: C.emailjs.publicKey})
+        .then(function(){ form.reset(); say("Thank you. Your message has been sent.","ok"); })
+        .catch(function(){ say("We could not send your message. Please call or email us instead.","err"); });
+    } else if(C.formAction){
       say("Sending…");
       fetch(C.formAction,{method:"POST",body:new FormData(form),headers:{Accept:"application/json"}})
         .then(function(r){ if(!r.ok) throw 0; form.reset(); say("Thank you. Your message has been sent.","ok"); })

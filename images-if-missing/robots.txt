@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /teacher/
+
+Sitemap: https://calcuttaedu.com/sitemap.xml
